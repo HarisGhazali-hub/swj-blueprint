@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWJ 2.0 — Study Work Japan | Programme Blueprint</title>
+  <style>
+    :root{
+      --bg:#030609;
+      --bg2:#050b14;
+      --card:#0a1420;
+      --card2:#0d1828;
+      --text:#ffffff;
+      --text-secondary:#e8ecf5;
+      --muted:#a8c5dc;
+      --line:rgba(255,255,255,.18);
+      --accent:#ff4444;
+      --accent2:#ffd966;
+      --green:#66e6b8;
+      --blue:#7ec7ff;
+      --shadow:0 20px 60px rgba(0,0,0,.45);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 5%, rgba(255,68,68,.12), transparent 30%),
+        radial-gradient(circle at 90% 0%, rgba(126,199,255,.10), transparent 30%),
+        linear-gradient(180deg,#030609,#050b14 35%,#040810 100%);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    .wrap{width:min(1180px,92vw);margin:auto}
+    .section{padding:90px 0}
+    .section.small{padding:60px 0}
+
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:8px 13px;border:1px solid rgba(255,255,255,.16);
+      border-radius:999px;color:#e8ecf5;background:rgba(255,255,255,.06);
+      font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    }
+    .eyebrow .dot{width:8px;height:8px;border-radius:999px;background:var(--accent);box-shadow:0 0 0 5px rgba(255,68,68,.15)}
+
+    h1,h2,h3,h4{margin:0;line-height:1.08;color:var(--text-secondary)}
+    h1{font-size:clamp(3rem,7vw,6.4rem);letter-spacing:-.05em;font-weight:900}
+    h2{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.04em;font-weight:800}
+    h3{font-size:1.35rem;font-weight:700}
+    p{margin:0;color:var(--muted)}
+    .lead{font-size:clamp(1.12rem,2.1vw,1.45rem);max-width:880px;color:var(--muted)}
+    .sub{font-size:1rem;color:var(--muted)}
+
+    .hero{
+      min-height:94vh;
+      display:flex;
+      align-items:center;
+      padding:44px 0 70px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:after{
+      content:"SWJ";
+      position:absolute;right:-2vw;bottom:-10vh;
+      font-size:min(34vw,520px);font-weight:900;letter-spacing:-.08em;
+      color:rgba(255,255,255,.04);
+      pointer-events:none;
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1.25fr .75fr;gap:52px;align-items:end;
+      position:relative;z-index:2;
+    }
+    .hero h1 span{color:var(--accent)}
+    .hero-copy{display:flex;flex-direction:column;gap:28px}
+    .hero-kicker{
+      font-size:clamp(1.4rem,2.8vw,2.2rem);
+      font-weight:700;letter-spacing:-.025em;
+      max-width:830px;color:var(--text-secondary);
+    }
+    .hero-kicker strong{color:var(--accent2)}
+
+    .hero-panel{
+      background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+    }
+    .stat{
+      display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)
+    }
+    .stat:last-child{border-bottom:none}
+    .stat b{font-size:1.05rem;color:var(--text-secondary)}
+    .stat span{color:var(--muted);text-align:right;font-weight:500}
+
+    .nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:blur(16px);
+      background:rgba(3,6,9,.82);
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .nav-inner{
+      display:flex;justify-content:space-between;align-items:center;gap:24px;
+      min-height:66px
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--text-secondary)}
+    .brand-badge{
+      width:34px;height:34px;border-radius:12px;background:var(--accent);
+      display:grid;place-items:center;font-weight:900;color:white
+    }
+    .nav-links{display:flex;gap:22px;color:#c5d5e8;font-size:.9rem;font-weight:500}
+    .nav-links a:hover{color:var(--text)}
+
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius:var(--radius);padding:28px;
+      box-shadow:0 12px 40px rgba(0,0,0,.25);
+    }
+    .card.highlight{border-color:rgba(255,68,68,.40);background:linear-gradient(180deg,rgba(255,68,68,.12),rgba(255,255,255,.03))}
+    .card.gold{border-color:rgba(255,217,102,.32);background:linear-gradient(180deg,rgba(255,217,102,.10),rgba(255,255,255,.03))}
+    .card h3{margin-bottom:12px;color:var(--text-secondary)}
+    .card p + p{margin-top:10px}
+
+    .pill{
+      display:inline-flex;padding:7px 11px;border-radius:999px;font-size:.78rem;font-weight:800;
+      background:rgba(255,255,255,.08);border:1px solid var(--line);margin-bottom:16px;color:#d0dce8
+    }
+    .pill.red{color:#ffb3af;background:rgba(255,68,68,.12);border-color:rgba(255,68,68,.28)}
+    .pill.gold{color:#ffe8b8;background:rgba(255,217,102,.12);border-color:rgba(255,217,102,.28)}
+    .pill.green{color:#b8f0dd;background:rgba(102,230,184,.12);border-color:rgba(102,230,184,.28)}
+
+    .quote{
+      border-left:4px solid var(--accent);
+      padding:18px 0 18px 26px;
+      font-size:clamp(1.5rem,3vw,2.7rem);
+      font-weight:800;letter-spacing:-.03em;color:var(--text-secondary);max-width:980px
+    }
+
+    .manifesto{
+      background:linear-gradient(135deg,#050d19,#081424 45%,#0a1728);
+      border:1px solid var(--line);border-radius:32px;padding:50px;
+      box-shadow:var(--shadow)
+    }
+    .manifesto-lines{display:grid;gap:12px;margin-top:24px}
+    .manifesto-line{
+      font-size:clamp(1.35rem,2.6vw,2.3rem);
+      font-weight:800;letter-spacing:-.025em;color:var(--text-secondary)
+    }
+    .manifesto-line span{color:var(--accent2)}
+
+    .jari{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px
+    }
+    .jari .item{
+      padding:26px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.05)
+    }
+    .jari .big{font-size:3rem;font-weight:900;color:var(--accent2)}
+    .jari h3{margin:10px 0 8px;color:var(--text-secondary)}
+
+    .timeline{
+      display:grid;gap:18px;margin-top:34px;position:relative
+    }
+    .timeline:before{
+      content:"";position:absolute;left:26px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--accent),rgba(255,255,255,.15))
+    }
+    .t-item{
+      display:grid;grid-template-columns:54px 140px 1fr;gap:20px;align-items:start;
+      padding:10px 0;position:relative
+    }
+    .t-dot{
+      width:18px;height:18px;border-radius:99px;background:var(--accent);
+      margin:7px 0 0 18px;box-shadow:0 0 0 7px rgba(255,68,68,.14);z-index:2
+    }
+    .t-time{font-weight:800;color:var(--text-secondary);padding-top:2px;font-size:.95rem}
+    .t-content{
+      padding:22px 24px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.05)
+    }
+    .t-content h3{margin-bottom:8px;color:var(--text-secondary)}
+    .t-content .mini{margin-top:12px;color:#c0d4e8;font-size:.92rem}
+
+    .month{
+      position:relative;overflow:hidden
+    }
+    .month .num{
+      position:absolute;right:18px;top:8px;font-size:5.6rem;font-weight:900;color:rgba(255,255,255,.05);line-height:1
+    }
+    .month ul,.price ul,.deliver ul{
+      list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px;color:#c5d5e8
+    }
+    .month li,.price li,.deliver li{position:relative;padding-left:20px;font-weight:500}
+    .month li:before,.price li:before,.deliver li:before{
+      content:"";position:absolute;left:0;top:.68em;width:7px;height:7px;border-radius:99px;background:var(--green)
+    }
+
+    .flow{
+      display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px
+    }
+    .flow-step{
+      flex:1 1 150px;min-height:96px;padding:18px;border:1px solid var(--line);
+      border-radius:18px;background:rgba(255,255,255,.05);
+      display:flex;flex-direction:column;justify-content:center
+    }
+    .flow-step b{font-size:1rem;color:var(--text-secondary);font-weight:700}
+    .flow-step small{color:var(--muted);margin-top:5px;font-weight:500}
+    .arrow{color:#6a7d98;font-size:1.5rem}
+
+    .pricing{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px
+    }
+    .price{
+      border:1px solid var(--line);border-radius:26px;padding:30px;background:rgba(255,255,255,.05);
+      position:relative
+    }
+    .price.featured{
+      transform:translateY(-8px);
+      border-color:rgba(255,217,102,.50);
+      background:linear-gradient(180deg,rgba(255,217,102,.12),rgba(255,255,255,.05));
+      box-shadow:0 28px 70px rgba(0,0,0,.30)
+    }
+    .price .amount{font-size:2.8rem;font-weight:900;letter-spacing:-.05em;margin:12px 0 0;color:var(--text-secondary)}
+    .price .amount small{font-size:.85rem;color:var(--muted);font-weight:600;letter-spacing:0}
+    .price .desc{min-height:58px;color:var(--muted);font-weight:500}
+    .price .tag{
+      position:absolute;right:20px;top:20px;padding:6px 10px;border-radius:999px;
+      background:rgba(255,217,102,.15);color:#ffe8b8;font-size:.72rem;font-weight:800
+    }
+
+    .note{
+      padding:22px 24px;border-radius:20px;
+      background:rgba(126,199,255,.10);border:1px solid rgba(126,199,255,.25);
+      color:#d4e6ff
+    }
+    .note strong{color:var(--text-secondary)}
+
+    .kpi{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px
+    }
+    .kpi .box{padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.05)}
+    .kpi b{display:block;font-size:1.6rem;color:var(--text-secondary);margin-bottom:4px;font-weight:800}
+    .kpi span{color:var(--muted);font-size:.9rem;font-weight:500}
+
+    .launch-board{
+      width:100%;border-collapse:separate;border-spacing:0 10px;margin-top:28px
+    }
+    .launch-board td{
+      background:rgba(255,255,255,.05);padding:17px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#d4e6ff;font-weight:500
+    }
+    .launch-board td:first-child{border-left:1px solid var(--line);border-radius:14px 0 0 14px;font-weight:800;width:120px;color:var(--text-secondary)}
+    .launch-board td:last-child{border-right:1px solid var(--line);border-radius:0 14px 14px 0;color:#c5d5e8}
+    .status{font-size:.75rem;padding:6px 10px;border-radius:999px;font-weight:800}
+    .s0{background:rgba(255,68,68,.14);color:#ffb3af}
+    .s1{background:rgba(255,217,102,.14);color:#ffe8b8}
+    .s2{background:rgba(102,230,184,.14);color:#b8f0dd}
+
+    .footer{
+      padding:60px 0 80px;border-top:1px solid var(--line);margin-top:40px;color:var(--muted)
+    }
+    .footer strong{color:var(--text-secondary)}
+
+    @media(max-width:950px){
+      .hero-grid,.grid-2,.grid-3,.grid-4,.pricing,.jari,.kpi{grid-template-columns:1fr}
+      .hero{min-height:auto;padding-top:70px}
+      .hero-panel{margin-top:10px}
+      .nav-links{display:none}
+      .t-item{grid-template-columns:44px 1fr}
+      .t-time{grid-column:2}
+      .t-content{grid-column:2}
+      .timeline:before{left:22px}
+      .t-dot{margin-left:14px}
+      .price.featured{transform:none}
+    }
+
+    @media print{
+      .nav{display:none}
+      body{background:#fff;color:#111}
+      p,.sub,.card p,.price li,.month li{color:#333}
+      .card,.price,.manifesto,.t-content,.flow-step,.jari .item,.kpi .box{background:#fff;border-color:#ddd;box-shadow:none}
+      h1,h2,h3,.manifesto-line,.quote,.card h3,.price .amount,.kpi b{color:#111}
+      .section{padding:38px 0}
+      .hero{min-height:auto}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <div class="brand-badge">CJ</div>
+        <span>SWJ 2.0 Programme Blueprint</span>
+      </div>
+      <div class="nav-links">
+        <a href="#vision">Vision</a>
+        <a href="#journey">Journey</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#pricing">Commercial</a>
+        <a href="#launch">Launch</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> Founding Cohort • October 2026</div>
+        <h1>SWJ <span>2.0</span></h1>
+        <div class="hero-kicker">Study. Work. Live. <strong>Transform.</strong></div>
+        <p class="lead">
+          SWJ bukan lagi sekadar program belajar bahasa Jepun atau laluan mendapatkan kerja di Jepun.
+          Ia direka semula sebagai <strong style="color:white">Human Capital Transformation Journey</strong>
+          yang menggunakan pengalaman belajar, bekerja dan hidup di Jepun untuk membina versi terbaik diri peserta.
+        </p>
+        <div class="quote">Pergi Jepun. Bina Diri. Cari Arah.</div>
+      </div>
+
+      <aside class="hero-panel">
+        <div class="stat"><b>Cohort Start</b><span>October 2026</span></div>
+        <div class="stat"><b>Malaysia Phase</b><span>5 months<br>Oct 2026 – Feb 2027</span></div>
+        <div class="stat"><b>Departure Buffer</b><span>March 2027</span></div>
+        <div class="stat"><b>Target Japan Intake</b><span>April 2027</span></div>
+        <div class="stat"><b>Japan Journey</b><span>±1–2 years</span></div>
+        <div class="stat"><b>Founding Cohort</b><span>20–25 participants</span></div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section id="vision" class="section">
+      <div class="wrap">
+        <div class="eyebrow">01 • Programme Philosophy</div>
+        <h2 style="margin-top:18px;max-width:900px">SWJ Builds The Person.<br>Japan Provides The Environment.</h2>
+        <p class="lead" style="margin-top:24px">
+          CakapJepun menggunakan Jepun sebagai platform pembangunan manusia — bukan sebagai destinasi akhir.
+          Bahasa Jepun ialah alat. Kehidupan sebenar ialah classroom. Transformation ialah mission.
+        </p>
+
+        <div class="manifesto" style="margin-top:38px">
+          <div class="manifesto-lines">
+            <div class="manifesto-line">Transformation is our <span>mission.</span></div>
+            <div class="manifesto-line">Japan is the <span>platform.</span></div>
+            <div class="manifesto-line">Japanese is the <span>tool.</span></div>
+            <div class="manifesto-line">Life experience is the <span>classroom.</span></div>
+            <div class="manifesto-line">The person they become is the <span>outcome.</span></div>
+          </div>
+        </div>
+
+        <div class="jari">
+          <div class="item">
+            <div class="big">J</div>
+            <h3>Jasmani</h3>
+            <p>Discipline, health, energy, routine dan kemampuan mengurus kehidupan.</p>
+          </div>
+          <div class="item">
+            <div class="big">E</div>
+            <h3>Emosi</h3>
+            <p>Confidence, resilience, emotional maturity, adaptability dan self-regulation.</p>
+          </div>
+          <div class="item">
+            <div class="big">R</div>
+            <h3>Rohani</h3>
+            <p>Values, purpose, integrity, gratitude, meaning dan contribution.</p>
+          </div>
+          <div class="item">
+            <div class="big">I</div>
+            <h3>Intelek</h3>
+            <p>Japanese, critical thinking, digital, financial, career dan learning intelligence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section small">
+      <div class="wrap">
+        <div class="eyebrow">02 • Target Market</div>
+        <div class="grid-2" style="margin-top:28px">
+          <div class="card highlight">
+            <div class="pill red">Hero Persona</div>
+            <h3>Young Professionals ±23–29</h3>
+            <p style="margin-top:12px">
+              Sudah bekerja sekitar 1–5 tahun. Ada income, tetapi mula rasa stuck, underutilised,
+              kurang clarity atau mahu satu turning point yang besar dalam hidup.
+            </p>
+            <p style="margin-top:16px;color:white;font-weight:700">
+              "Aku tahu aku boleh pergi lebih jauh. Tapi aku belum jumpa jalan."
+            </p>
+          </div>
+          <div class="card">
+            <div class="pill">Secondary Persona</div>
+            <h3>Young Adults ±20–24</h3>
+            <p style="margin-top:12px">
+              Masih mencari direction dan perlukan exposure antarabangsa. Dalam segmen ini,
+              ibu bapa mungkin menjadi economic buyer utama.
+            </p>
+            <p style="margin-top:16px;color:white;font-weight:700">
+              "Saya mahu anak saya berdikali, matang dan tahu hala tuju hidup."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="eyebrow">03 • Human Capital Model</div>
+        <h2 style="margin-top:18px">7 Human Capitals</h2>
+        <p class="lead" style="margin-top:18px">
+          JERI ialah whole-person outcome. 7 Human Capitals ialah aset yang kita bina secara deliberate sepanjang journey.
+        </p>
+
+        <div class="grid-4" style="margin-top:32px">
+          <div class="card"><h3>01. Identity</h3><p style="margin-top:10px">Kenal diri, strength, weakness, personality, values, Ikigai dan learning style.</p></div>
+          <div class="card"><h3>02. Character</h3><p style="margin-top:10px">Discipline, integrity, punctuality, responsibility, cleanliness dan consistency.</p></div>
+          <div class="card"><h3>03. Competence</h3><p style="margin-top:10px">Japanese, work skills, digital, AI, financial literacy dan problem solving.</p></div>
+          <div class="card"><h3>04. Emotional</h3><p style="margin-top:10px">Confidence, resilience, adaptability, self-regulation dan communication.</p></div>
+          <div class="card"><h3>05. Cultural & Global</h3><p style="margin-top:10px">Japan exposure, cross-cultural intelligence dan global mindset.</p></div>
+          <div class="card"><h3>06. Social</h3><p style="margin-top:10px">Mentors, friends, alumni, employers, community dan professional network.</p></div>
+          <div class="card"><h3>07. Purpose</h3><p style="margin-top:10px">Career clarity, direction, contribution, future plan dan meaning.</p></div>
+          <div class="card gold"><h3>Graduate Identity</h3><p style="margin-top:10px">Punctual. Independent. Resilient. Japanese-capable. Principled. Employable. Globally exposed. Clear in direction.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="section">
+      <div class="wrap">
+        <div class="eyebrow">04 • Transformation Journey</div>
+        <h2 style="margin-top:18px">From "Something Needs To Change"<br>to "I Know What Comes Next."</h2>
+
+        <div class="timeline">
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div class="t-time">Stage 0</div>
+            <div class="t-content">
+              <h3>The Call</h3>
+              <p>Peserta sedar mereka mahu perubahan — career, identity, confidence, exposure atau direction.</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div class="t-time">Stage 1</div>
+            <div class="t-content">
+              <h3>Discover</h3>
+              <p>Power of You, personality, Multiple Intelligence, strengths, values, JERI baseline, 7 Capitals dan Ikigai.</p>
+              <div class="mini"><b>Deliverable:</b> Personal Transformation Blueprint</div>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div class="t-time">Stage 2</div>
+            <div class="t-content">
+              <h3>Build</h3>
+              <p>Japanese N5 preparation, discipline, life skills, emotional resilience, financial literacy dan work readiness.</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div class="t-time">Stage 3</div>
+            <div class="t-content">
+              <h3>Launch</h3>
+              <p>Final readiness, family briefing, documents, housing, school, Japan mission dan Departure Ceremony.</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div class="t-time">Stage 4</div>
+            <div class="t-content">
+              <h3>Live — The Living Classroom</h3>
+              <p>Study × Work × Life. Nihongo Gakko, baito dan kehidupan sebenar di Jepun menjadi tiga classroom utama.</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div class="t-time">Stage 5</div>
+            <div class="t-content">
+              <h3>Transform</h3>
+              <p>Reflection, monthly challenges, mentoring, JERI review, Human Capital Scorecard dan real-world growth.</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div class="t-time">Stage 6</div>
+            <div class="t-content">
+              <h3>Contribute</h3>
+              <p>Volunteer, mentor juniors, community support, projects atau value creation. From Me → To We.</p>
+            </div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot"></div>
+            <div class="t-time">Stage 7–8</div>
+            <div class="t-content">
+              <h3>Design & Graduate</h3>
+              <p>Peserta membina "My Next 5 Years", memilih next pathway dan menerima SWJ Transformation Report.</p>
+              <div class="mini"><b>Future options:</b> J-CAP, Japan career, Malaysia × Japan career, further study, entrepreneurship atau international pathway.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="curriculum" class="section">
+      <div class="wrap">
+        <div class="eyebrow">05 • Malaysia Foundation</div>
+        <h2 style="margin-top:18px">5 Months Before Japan</h2>
+        <p class="lead" style="margin-top:18px">
+          Malaysia phase bukan "tunggu visa sambil belajar Japanese". Ia ialah semester pertama transformation.
+          Japanese N5 / equivalent readiness menjadi mission-critical gate.
+        </p>
+
+        <div class="grid-3" style="margin-top:34px">
+          <div class="card month">
+            <div class="num">10</div>
+            <div class="pill red">October 2026</div>
+            <h3>Discover — Who Am I?</h3>
+            <ul>
+              <li>Power of You</li>
+              <li>Personality & Multiple Intelligence</li>
+              <li>Strengths, weaknesses & values</li>
+              <li>JERI + 7 Capitals baseline</li>
+              <li>Ikigai exploration</li>
+              <li>Transformation Blueprint</li>
+              <li>Japanese N5 Sprint 1</li>
+            </ul>
+          </div>
+
+          <div class="card month">
+            <div class="num">11</div>
+            <div class="pill">November 2026</div>
+            <h3>Lead Yourself</h3>
+            <ul>
+              <li>First-Class Mindset</li>
+              <li>Discipline & punctuality</li>
+              <li>Habit building</li>
+              <li>Responsibility & integrity</li>
+              <li>Communication & EQ</li>
+              <li>Japanese N5 Sprint 2</li>
+            </ul>
+          </div>
+
+          <div class="card month">
+            <div class="num">12</div>
+            <div class="pill">December 2026</div>
+            <h3>Handle Life</h3>
+            <ul>
+              <li>Resilience & adaptability</li>
+              <li>Stress, failure, loneliness</li>
+              <li>Budgeting & money</li>
+              <li>Cooking & household management</li>
+              <li>Independent living simulation</li>
+              <li>Japanese N5 Sprint 3</li>
+            </ul>
+          </div>
+
+          <div class="card month">
+            <div class="num">01</div>
+            <div class="pill">January 2027</div>
+            <h3>Create Value</h3>
+            <ul>
+              <li>Work ethic</li>
+              <li>Baito readiness</li>
+              <li>Japanese workplace culture</li>
+              <li>Resume & interview</li>
+              <li>Customer service & teamwork</li>
+              <li>Financial literacy</li>
+              <li>Japanese N5 Sprint 4</li>
+            </ul>
+          </div>
+
+          <div class="card month">
+            <div class="num">02</div>
+            <div class="pill gold">February 2027</div>
+            <h3>Japan Ready</h3>
+            <ul>
+              <li>Japan survival</li>
+              <li>Housing & transport</li>
+              <li>Healthcare & emergency</li>
+              <li>Culture & social rules</li>
+              <li>Financial readiness</li>
+              <li>Family readiness</li>
+              <li>N5 / Equivalent Readiness Gate</li>
+            </ul>
+          </div>
+
+          <div class="card month gold">
+            <div class="num">03</div>
+            <div class="pill gold">March 2027</div>
+            <h3>Launch Month</h3>
+            <ul>
+              <li>Visa / COE / school process</li>
+              <li>Housing & flight</li>
+              <li>Japanese maintenance</li>
+              <li>Parent briefing</li>
+              <li>Mentor assignment</li>
+              <li>Departure Ceremony</li>
+              <li>Japan Mission</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top:28px">
+          <strong>Japanese is P0.</strong> Cadangan working model: 6–8 jam live Japanese seminggu + daily independent practice + monthly assessment + remedial intervention untuk peserta yang tertinggal.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="eyebrow">06 • Japan Experience</div>
+        <h2 style="margin-top:18px">The Living Classroom</h2>
+        <p class="lead" style="margin-top:18px">
+          Apabila peserta sampai Jepun, SWJ tidak berhenti. Di sinilah programme sebenar bermula.
+        </p>
+
+        <div class="grid-3" style="margin-top:32px">
+          <div class="card highlight">
+            <div class="pill red">Classroom 01</div>
+            <h3>Study</h3>
+            <p style="margin-top:12px">Nihongo Gakko, Japanese language, cultural immersion dan structured academic progression.</p>
+          </div>
+          <div class="card highlight">
+            <div class="pill red">Classroom 02</div>
+            <h3>Work</h3>
+            <p style="margin-top:12px">Baito sebagai Human Capital Laboratory — discipline, customer service, teamwork, responsibility dan workplace Japanese.</p>
+          </div>
+          <div class="card highlight">
+            <div class="pill red">Classroom 03</div>
+            <h3>Life</h3>
+            <p style="margin-top:12px">Dorm, train, bills, cooking, friends, mistakes, loneliness, freedom dan responsibility — semuanya menjadi curriculum.</p>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:22px">
+          <div class="card"><h3>Days 1–30</h3><p style="margin-top:8px"><b style="color:white">SURVIVE</b><br>I can function.</p></div>
+          <div class="card"><h3>Days 31–60</h3><p style="margin-top:8px"><b style="color:white">STABILISE</b><br>I can manage my life.</p></div>
+          <div class="card"><h3>Days 61–90</h3><p style="margin-top:8px"><b style="color:white">BELONG</b><br>I can operate confidently here.</p></div>
+        </div>
+
+        <div class="card" style="margin-top:22px">
+          <h3>Transformation System in Japan</h3>
+          <div class="grid-4" style="margin-top:20px">
+            <div><b>Monthly Challenge</b><p>Courage, discipline, money, relationships, leadership, contribution.</p></div>
+            <div><b>Mentor Pod</b><p>Small-group reflection and progress support.</p></div>
+            <div><b>Quarterly JERI Review</b><p>Measure changes across body, emotion, spirit and intellect.</p></div>
+            <div><b>Human Capital Scorecard</b><p>Track 7 Capitals from baseline to graduation.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section small">
+      <div class="wrap">
+        <div class="eyebrow">07 • Japan Pathway</div>
+        <div class="grid-2" style="margin-top:28px">
+          <div>
+            <h2>General Information Only</h2>
+            <p class="lead" style="margin-top:18px">
+              Sales material tidak perlu overwhelm prospect dengan detail setiap sekolah.
+              Pemilihan school, bandar, intake dan kos dibuat selepas assessment.
+            </p>
+          </div>
+          <div class="card">
+            <div class="stat"><b>April Intake</b><span>±2 years</span></div>
+            <div class="stat"><b>July Intake</b><span>±1 year 9 months</span></div>
+            <div class="stat"><b>October Intake</b><span>±1 year 6 months</span></div>
+            <div class="stat"><b>January Intake</b><span>±1 year 3 months</span></div>
+          </div>
+        </div>
+        <div class="note" style="margin-top:24px">
+          Working message: <strong>"Pemilihan sekolah, bandar, intake, tempoh dan kos akan dicadangkan selepas assessment berdasarkan profil, kelayakan, kemampuan kewangan dan objektif peserta."</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="wrap">
+        <div class="eyebrow">08 • Commercial Funnel</div>
+        <h2 style="margin-top:18px">Low Entry Commitment.<br>Premium Lifetime Value.</h2>
+        <p class="lead" style="margin-top:18px">
+          RM12,800 bukan entry price. Ia ialah ceiling untuk participant yang mahu full Signature journey.
+          Funnel bermula daripada education, application dan commitment kecil.
+        </p>
+
+        <div class="flow">
+          <div class="flow-step"><b>Content / Ads</b><small>Awareness</small></div>
+          <div class="arrow">→</div>
+          <div class="flow-step"><b>FREE Briefing</b><small>Educate & inspire</small></div>
+          <div class="arrow">→</div>
+          <div class="flow-step"><b>Application</b><small>Qualification</small></div>
+          <div class="arrow">→</div>
+          <div class="flow-step"><b>Assessment</b><small>Readiness check</small></div>
+          <div class="arrow">→</div>
+          <div class="flow-step"><b>Consultation</b><small>Match the pathway</small></div>
+          <div class="arrow">→</div>
+          <div class="flow-step" style="border-color:rgba(255,68,68,.40)"><b>RM700</b><small>Secure seat</small></div>
+        </div>
+
+        <div class="pricing">
+          <div class="price">
+            <div class="pill">SWJ CORE</div>
+            <div class="amount">RM4,800</div>
+            <p class="desc">Main entry product. Complete Malaysia foundation and Japan preparation.</p>
+            <ul>
+              <li>5-month Malaysia programme</li>
+              <li>Japanese N5 preparation</li>
+              <li>Power of You</li>
+              <li>JERI + 7 Capitals</li>
+              <li>Japan readiness</li>
+              <li>School/pathway consultation</li>
+              <li>Application support</li>
+              <li>Departure preparation</li>
+            </ul>
+          </div>
+
+          <div class="price featured">
+            <div class="tag">Recommended</div>
+            <div class="pill gold">SWJ JOURNEY</div>
+            <div class="amount">RM7,800</div>
+            <p class="desc">Core + structured transformation support selepas tiba di Jepun.</p>
+            <ul>
+              <li>Everything in Core</li>
+              <li>First 90 Days Japan support</li>
+              <li>Monthly transformation challenges</li>
+              <li>Mentor Pod</li>
+              <li>Quarterly JERI review</li>
+              <li>Future Design programme</li>
+            </ul>
+          </div>
+
+          <div class="price">
+            <div class="pill red">SWJ SIGNATURE</div>
+            <div class="amount">RM12,800</div>
+            <p class="desc">Premium high-touch transformation journey for participants who want deeper support.</p>
+            <ul>
+              <li>Everything in Journey</li>
+              <li>Personal coaching</li>
+              <li>Premium mentor access</li>
+              <li>Contribution Project coaching</li>
+              <li>Personal Transformation Report</li>
+              <li>High-touch Future Design</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top:30px">
+          <strong>RM700 seat reservation</strong> is credited towards the selected package. Japan school fees and Japan living/relocation expenses are separate from SWJ programme fees.
+        </div>
+
+        <div class="grid-3" style="margin-top:24px">
+          <div class="card">
+            <div class="pill">Bucket A</div>
+            <h3>SWJ Programme Fee</h3>
+            <p style="margin-top:10px">Paid to CakapJepun for programme, preparation, transformation system, mentoring and support.</p>
+          </div>
+          <div class="card">
+            <div class="pill">Bucket B</div>
+            <h3>Japan School Fee</h3>
+            <p style="margin-top:10px">Separate payment according to selected Nihongo Gakko and intake.</p>
+          </div>
+          <div class="card">
+            <div class="pill">Bucket C</div>
+            <h3>Living & Relocation</h3>
+            <p style="margin-top:10px">Accommodation, flights, initial living cost, transport, insurance and personal expenses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section small">
+      <div class="wrap">
+        <div class="eyebrow">09 • Sales Positioning</div>
+        <div class="grid-2" style="margin-top:28px">
+          <div class="card" style="border-color:rgba(255,68,68,.25)">
+            <div class="pill red">Do Not Sell This</div>
+            <h3 style="margin-bottom:16px">Commodity Language</h3>
+            <p>"Kelas Japanese RM4,800"</p>
+            <p>"Program confirm dapat kerja Jepun"</p>
+            <p>"Bayar dan kami placement anda"</p>
+          </div>
+          <div class="card gold">
+            <div class="pill gold">Sell This</div>
+            <h3 style="margin-bottom:16px">Transformation Journey</h3>
+            <p>"A structured Human Capital Transformation Journey through Japan."</p>
+            <p style="margin-top:12px;color:white;font-weight:800">SWJ builds the person. J-CAP builds the career.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="eyebrow">10 • Success Metrics</div>
+        <h2 style="margin-top:18px">What Does Success Look Like?</h2>
+        <div class="kpi">
+          <div class="box"><b>20–25</b><span>Founding Cohort enrolment</span></div>
+          <div class="box"><b>N5+</b><span>Japanese readiness target</span></div>
+          <div class="box"><b>JERI</b><span>Baseline → progress review</span></div>
+          <div class="box"><b>7 Capitals</b><span>Measured growth</span></div>
+          <div class="box"><b>Arrival</b><span>Japan Arrival Rate</span></div>
+          <div class="box"><b>Independence</b><span>Life-management improvement</span></div>
+          <div class="box"><b>Contribution</b><span>Community / project involvement</span></div>
+          <div class="box"><b>Future Path</b><span>Clarity on what comes next</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="launch" class="section">
+      <div class="wrap">
+        <div class="eyebrow">11 • Launch Roadmap</div>
+        <h2 style="margin-top:18px">September Mission:<br>Sell the Founding Cohort.</h2>
+        <p class="lead" style="margin-top:18px">
+          Team tidak perlu siapkan seluruh 2-year programme sebelum launch.
+          Fokus September ialah memastikan offer jelas, funnel berfungsi dan October onboarding ready.
+        </p>
+
+        <table class="launch-board">
+          <tr><td>Week 1</td><td><span class="status s1">BUILD</span> Finalise package, pricing, payment structure, offer, FAQ and eligibility.</td></tr>
+          <tr><td>Week 1–2</td><td><span class="status s0">P0</span> Build sales deck, briefing deck, landing page, application form and CRM pipeline.</td></tr>
+          <tr><td>Week 2</td><td><span class="status s0">P0</span> Open registrations for FREE SWJ Transformation Briefing.</td></tr>
+          <tr><td>Week 2–4</td><td><span class="status s1">SELL</span> Briefing → application → assessment → consultation → RM700 seat reservation.</td></tr>
+          <tr><td>End Sep</td><td><span class="status s2">READY</span> Confirm 20–25 Founding Cohort participants.</td></tr>
+          <tr><td>October</td><td><span class="status s2">START</span> Orientation + Discover Phase + Japanese N5 Sprint 1.</td></tr>
+        </table>
+
+        <div class="grid-2" style="margin-top:28px">
+          <div class="card deliver">
+            <div class="pill red">P0 — Before We Sell</div>
+            <h3>Commercial & Sales Assets</h3>
+            <ul>
+              <li>Programme promise</li>
+              <li>Eligibility criteria</li>
+              <li>Package & pricing</li>
+              <li>Payment plan</li>
+              <li>Terms / responsibilities</li>
+              <li>Sales deck</li>
+              <li>Transformation Briefing deck</li>
+              <li>Landing page</li>
+              <li>Application + assessment</li>
+              <li>RM700 payment flow</li>
+              <li>CRM pipeline</li>
+            </ul>
+          </div>
+          <div class="card deliver">
+            <div class="pill gold">P1 — Before First Class</div>
+            <h3>Programme Delivery</h3>
+            <ul>
+              <li>October curriculum</li>
+              <li>JERI baseline</li>
+              <li>7 Capitals baseline</li>
+              <li>Transformation Blueprint</li>
+              <li>Japanese diagnostic</li>
+              <li>Mentor system</li>
+              <li>Orientation</li>
+              <li>Journal / tracking</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section small">
+      <div class="wrap">
+        <div class="manifesto">
+          <div class="eyebrow">The Founding Cohort</div>
+          <h2 style="margin-top:20px">SWJ 2.0 — October 2026</h2>
+          <p class="lead" style="margin-top:18px">
+            The first generation of the new SWJ. Not beta testers — founding alumni who help define
+            what it means to become an SWJ Graduate.
+          </p>
+          <div class="grid-3" style="margin-top:30px">
+            <div class="card"><h3>20–25 Pax</h3><p style="margin-top:8px">Small enough to mentor. Large enough to build community.</p></div>
+            <div class="card"><h3>RM700 Entry</h3><p style="margin-top:8px">Low commitment threshold. Credited towards package.</p></div>
+            <div class="card"><h3>April 2027</h3><p style="margin-top:8px">Target Japan intake for the first SWJ 2.0 cohort.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>SWJ 2.0 — Study Work Japan</strong><br>
+      Human Capital Transformation Through Japan<br><br>
+      Study. Work. Live. Transform.
+    </div>
+  </footer>
+</body>
+</html>
