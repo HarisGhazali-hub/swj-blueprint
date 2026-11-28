@@ -13,9 +13,10 @@ Tetamu (keluarga + kawan-kawan) dijemput ke majlis kesyukuran. Mereka buka satu 
 ## Goals
 - Satu halaman, bahasa Melayu, mobile-first (kebanyakan tetamu buka dari WhatsApp).
 - Seksyen: hero (tajuk, tarikh, countdown) → butiran (masa, lokasi) → peta → borang RSVP → mesej terima kasih.
-- Peta: Google Maps embed (tanpa API key) + butang "Buka di Google Maps" dan "Waze".
+- Peta: pin tepat rumah baharu (pautan Google Maps/Waze daripada pengguna; jika belum ada, guna carian alamat dan beri amaran bahawa pin belum disahkan) — Google Maps embed (tanpa API key) + butang "Buka di Google Maps" dan "Waze".
 - Butang "Tambah ke Kalendar" (Google Calendar link + fail .ics).
 - Borang: nama, no. telefon, hadir/tidak hadir, bilangan dewasa, bilangan kanak-kanak (hanya jika hadir), ucapan/doa (pilihan).
+- **Notis "Rumah Baru" (tambahan pengguna):** tuan rumah baru berpindah. Ramai tetamu pernah ke rumah lama di taman yang sama (Denai Alam), jadi laman mesti jelas memberitahu bahawa majlis di **rumah baharu**, bukan rumah lama. Notis ditunjuk di hero (jalur menonjol), di seksyen lokasi (alamat penuh, no. 19 ditebalkan), di sebelah peta, dan dalam panel terima kasih. Teks rujukan: "Kami sudah berpindah! Majlis ini di rumah baharu kami, BUKAN rumah lama. Walaupun masih dalam Denai Alam, sila pastikan anda ikut alamat dan pin di bawah." Alamat rumah lama tidak ditulis.
 - Setiap hantaran jadi satu baris dalam Google Sheet (cap masa, nama, telefon, status, dewasa, kanak-kanak, jumlah, ucapan).
 - Sheet ada baris ringkasan (jumlah hadir) supaya tuan rumah nampak kiraan kepala.
 

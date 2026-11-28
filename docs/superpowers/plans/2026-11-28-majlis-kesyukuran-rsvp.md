@@ -19,6 +19,7 @@
 - No build step, no external JS dependencies; Google Fonts allowed. Do not touch the existing root `index.html`.
 - Map via Google Maps embed without API key (`https://www.google.com/maps?q=<encoded address>&output=embed`).
 - `HOST_NAME` constant in `rsvp.js`; when empty, no host line is rendered.
+- A "rumah baharu" notice (copy in spec) must appear in hero, lokasi section, beside the map, and in `#thanks`; the old house address must never be written.
 - Form fields: nama, telefon, status (hadir / tidak hadir), dewasa, kanak-kanak, ucapan.
 
 ## Review Focus
@@ -29,6 +30,7 @@
 - Network/script failure: guest sees a clear error and can retry; form data is kept.
 - Ucapan beginning with `=`, `+`, `-` or `@`: must not become a spreadsheet formula (prefix with `'`).
 - Very long name/ucapan or non-ASCII (Jawi, emoji): truncated safely / stored intact.
+- Guest skims only the hero on a phone: the new-house notice must be visible without scrolling past the countdown.
 - Page opened after 5 Dis 2026 11:00: countdown shows a "Terima kasih" state, not negative numbers.
 
 ## File Structure
@@ -85,11 +87,11 @@
 
 **Interfaces:**
 - Consumes: Task 1 helpers via `<script src="rsvp.js">`.
-- Produces DOM ids used by Task 4: `#countdown` (children `[data-unit=days|hours|minutes|seconds]`), `#host-line`, `#rsvp-form`, inputs named `nama`, `telefon`, `status` (radios `hadir`/`tidak`), `dewasa`, `kanak`, `ucapan`, hidden honeypot `website`, `#counts` (wrapper hidden when `tidak`), `#submit-btn`, `#form-error`, `#thanks` (hidden until success), `#add-calendar`.
+- Produces DOM ids used by Task 4: `#countdown` (children `[data-unit=days|hours|minutes|seconds]`), `#host-line`, `#rsvp-form`, inputs named `nama`, `telefon`, `status` (radios `hadir`/`tidak`), `dewasa`, `kanak`, `ucapan`, hidden honeypot `website`, `#counts` (wrapper hidden when `tidak`), `#submit-btn`, `#form-error`, `#thanks` (hidden until success), `#add-calendar`, `.new-house-banner` (repeated in hero, lokasi, map and `#thanks`), `#waze-btn`, `#gmaps-btn` (hrefs set from `MAP_URL`/`WAZE_URL` constants).
 
-- [ ] **Step 1: Build sections** per spec: hero (title, tarikh, countdown), butiran (masa, lokasi), peta (iframe + "Buka di Google Maps" + "Waze" buttons), borang RSVP, `#thanks` panel. Palette: cream background, sage/olive green, gold accents; serif display font + clean sans body; subtle geometric pattern; soft entrance animations honoring `prefers-reduced-motion`.
+- [ ] **Step 1: Build sections** per spec: hero (title, tarikh, countdown, `.new-house-banner` notice), butiran (masa, lokasi), peta (iframe + "Buka di Google Maps" + "Waze" buttons), borang RSVP, `#thanks` panel. Palette: cream background, sage/olive green, gold accents; serif display font + clean sans body; subtle geometric pattern; soft entrance animations honoring `prefers-reduced-motion`.
 - [ ] **Step 2: "Tambah ke Kalendar"** — Google Calendar template link with title, `20261205T110000/20261205T170000` in `ctz=Asia/Kuala_Lumpur`, and location.
-- [ ] **Step 3: Verify** with Playwright: screenshots at 390×844 and 1280×800 (`deviceScaleFactor: 2`) saved to the scratchpad; confirm no horizontal scroll at 390px and that `grep -ril akikah kenduri/` returns nothing.
+- [ ] **Step 3: Verify** with Playwright: screenshots at 390×844 and 1280×800 (`deviceScaleFactor: 2`) saved to the scratchpad; confirm no horizontal scroll at 390px and that `grep -ril akikah kenduri/` returns nothing, and that `grep -c 'rumah baharu' kenduri/index.html` ≥ 4.
 - [ ] **Step 4: Commit** `feat: majlis kesyukuran page design`.
 
 ### Task 4: Form wiring
