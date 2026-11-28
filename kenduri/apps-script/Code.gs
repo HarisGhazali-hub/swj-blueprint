@@ -2,10 +2,12 @@
  * Majlis Kesyukuran — penerima RSVP (Google Apps Script)
  *
  * Cara guna: buka Google Sheet "RSVP Majlis Kesyukuran" → Extensions → Apps Script,
- * paste fail ini, Save, jalankan setupSheet() sekali, kemudian Deploy → Web app
+ * paste fail ini, Save, kemudian Deploy → New deployment → Web app
  * (Execute as: Me, Who has access: Anyone). Salin URL Web app ke SCRIPT_URL dalam rsvp.js.
+ * (Sheet sudah disediakan; setupSheet() hanya perlu jika tab RSVP/Ringkasan terpadam.)
  */
 
+var SHEET_ID = '1DwNFgqjouXNtPYC_QqzL3jWoe7QMSbVw0mflBFSneak'; // Google Sheet "RSVP Majlis Kesyukuran"
 var SHEET_RSVP = 'RSVP';
 var SHEET_SUMMARY = 'Ringkasan';
 var HEADERS = ['Masa', 'Nama', 'Telefon', 'Status', 'Dewasa', 'Kanak-kanak', 'Jumlah', 'Ucapan'];
@@ -64,7 +66,7 @@ function doPost(e) {
       return jsonOut({ ok: false, error: 'invalid' });
     }
     lock.waitLock(10000);
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = SpreadsheetApp.openById(SHEET_ID);
     var sheet = ss.getSheetByName(SHEET_RSVP) || setupSheet().getSheetByName(SHEET_RSVP);
     sheet.appendRow(buildRow(p, new Date()));
     return jsonOut({ ok: true });
@@ -76,7 +78,7 @@ function doPost(e) {
 }
 
 function setupSheet() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SpreadsheetApp.openById(SHEET_ID);
   var sheet = ss.getSheetByName(SHEET_RSVP) || ss.insertSheet(SHEET_RSVP, 0);
   sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#e8efe3');
   sheet.setFrozenRows(1);
