@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Majlis Kesyukuran · 5 Disember 2026</title>
+  <meta name="description" content="Jemputan ke Majlis Kesyukuran, Sabtu 5 Disember 2026, 11 pagi – 5 petang di Denai Alam, Shah Alam. Sila sahkan kehadiran anda." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jemputan Majlis Kesyukuran · 5 Disember 2026" />
+  <meta property="og:description" content="Sabtu, 11 pagi – 5 petang · Denai Alam, Shah Alam. Kami sudah berpindah ke rumah baharu — sila sahkan kehadiran di sini." />
+  <meta property="og:image" content="og.png" />
+  <meta name="theme-color" content="#2f3a26" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --cream:#f6efe2; --paper:#fffaf1; --sage:#8a9a74; --sage-l:#dfe6d3;
+      --olive:#4f5d3a; --deep:#2f3a26; --gold:#b48a3e; --gold-l:#dcc28a;
+      --ink:#2b2a25; --muted:#6c6a5f; --line:rgba(79,93,58,.18);
+      --alert:#8a2f1f; --alert-bg:#fff1e6;
+      --radius:22px; --shadow:0 18px 50px -18px rgba(47,58,38,.35);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{
+      margin:0; color:var(--ink); line-height:1.6;
+      font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:var(--cream);
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23b48a3e' stroke-opacity='.13' stroke-width='1'%3E%3Cpath d='M40 6l9.9 24.1L74 40l-24.1 9.9L40 74l-9.9-24.1L6 40l24.1-9.9z'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    a{color:inherit}
+    .wrap{width:min(640px,100% - 32px);margin-inline:auto}
+    .serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+    /* ---------- HERO ---------- */
+    .hero{
+      position:relative; overflow:hidden; color:#fbf6ea; text-align:center;
+      padding:56px 0 40px;
+      background:
+        radial-gradient(120% 70% at 50% 0%, rgba(220,194,138,.28), transparent 60%),
+        linear-gradient(170deg,#3b4a2f 0%,#2f3a26 55%,#232c1c 100%);
+    }
+    .hero::before{
+      content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23dcc28a' stroke-opacity='.16' stroke-width='1'%3E%3Cpath d='M40 6l9.9 24.1L74 40l-24.1 9.9L40 74l-9.9-24.1L6 40l24.1-9.9z'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero > .wrap{position:relative}
+    .arch{
+      width:min(420px,100%); margin:0 auto; padding:38px 22px 30px;
+      border:1.5px solid rgba(220,194,138,.55); border-radius:220px 220px 26px 26px;
+      background:linear-gradient(180deg,rgba(255,250,241,.07),rgba(255,250,241,.02));
+      box-shadow:inset 0 0 0 6px rgba(220,194,138,.08);
+    }
+    .bismillah{font-family:Amiri,serif;font-size:1.65rem;color:var(--gold-l);margin:0 0 6px;line-height:1.6}
+    .eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.7rem;font-weight:600;color:var(--gold-l);margin:0}
+    .hero h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(2.6rem,11vw,3.6rem);line-height:1.02;margin:14px 0 6px;color:#fff8e8}
+    .hero h1 em{display:block;font-style:italic;font-weight:500;font-size:.5em;color:var(--gold-l);letter-spacing:.06em;margin-bottom:4px}
+    .ornament{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--gold-l);margin:14px 0}
+    .ornament::before,.ornament::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold-l))}
+    .ornament::after{transform:scaleX(-1)}
+    .invite{font-size:.95rem;color:#e9e3d2;margin:0 auto;max-width:34ch}
+    #host-line{margin:12px 0 0;font-family:"Cormorant Garamond",serif;font-size:1.25rem;color:#fff3d6}
+    #host-line[hidden]{display:none}
+    .date-chip{
+      display:inline-flex;flex-direction:column;gap:2px;margin-top:20px;padding:12px 22px;
+      border-radius:16px;background:rgba(255,250,241,.1);border:1px solid rgba(220,194,138,.4)
+    }
+    .date-chip strong{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:700;color:#fff8e8;letter-spacing:.02em}
+    .date-chip span{font-size:.85rem;color:#e9e3d2}
+
+    #countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:22px auto 0}
+    #countdown .unit{background:rgba(255,250,241,.09);border:1px solid rgba(220,194,138,.3);border-radius:14px;padding:10px 4px}
+    #countdown b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.9rem;line-height:1;color:#fff8e8;font-variant-numeric:tabular-nums}
+    #countdown small{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l)}
+    .countdown-done{max-width:360px;margin:22px auto 0;font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:#fff3d6}
+
+    /* ---------- NEW HOUSE BANNER ---------- */
+    .new-house-banner{
+      display:flex;gap:12px;align-items:flex-start;text-align:left;
+      background:var(--alert-bg);color:var(--alert);
+      border:1.5px solid #e8b48f;border-left:6px solid #c0532f;
+      border-radius:16px;padding:14px 16px;margin:0;font-size:.92rem;line-height:1.5;
+      box-shadow:0 10px 30px -16px rgba(138,47,31,.45)
+    }
+    .new-house-banner .ico{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#c0532f;color:#fff;font-size:1.05rem}
+    .new-house-banner strong{display:block;font-size:1rem;color:#6e2414;margin-bottom:2px}
+    .pin-note{display:block;font-size:.84rem;padding:10px 14px;margin-bottom:12px}
+    .map-actions .btn,.cal-actions .btn{white-space:nowrap}
+    .hero .new-house-banner{margin:22px auto 0;max-width:420px}
+
+    .hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+
+    /* ---------- BUTTONS ---------- */
+    .btn{
+      -webkit-appearance:none;appearance:none;border:0;cursor:pointer;text-decoration:none;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      font:600 .95rem/1 "Plus Jakarta Sans",sans-serif;padding:14px 20px;border-radius:999px;
+      transition:transform .15s ease, box-shadow .15s ease, background .15s ease;min-height:48px
+    }
+    .btn:active{transform:scale(.97)}
+    .btn-gold{background:linear-gradient(180deg,#d8b86f,#b48a3e);color:#2b2208;box-shadow:0 10px 24px -10px rgba(180,138,62,.9)}
+    .btn-ghost{background:rgba(255,250,241,.08);color:#fbf6ea;border:1px solid rgba(220,194,138,.55)}
+    .btn-olive{background:var(--olive);color:#fff;box-shadow:0 10px 24px -12px rgba(47,58,38,.9)}
+    .btn-line{background:var(--paper);color:var(--deep);border:1.5px solid var(--line)}
+    .btn[disabled]{opacity:.6;cursor:wait}
+
+    /* ---------- SECTIONS ---------- */
+    section{padding:44px 0 8px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 20px}
+    .sec-head{text-align:center;margin-bottom:18px}
+    .sec-head p{margin:0;letter-spacing:.28em;text-transform:uppercase;font-size:.68rem;font-weight:700;color:var(--gold)}
+    .sec-head h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:2.1rem;line-height:1.1;margin:6px 0 0;color:var(--deep)}
+
+    .details{display:grid;gap:12px;margin-bottom:18px}
+    .detail{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:16px;background:#f8f3e8;border:1px solid var(--line)}
+    .detail .i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--sage-l);color:var(--olive);font-size:1.15rem}
+    .detail small{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+    .detail div{font-size:1rem;color:var(--ink)}
+    .addr b{color:var(--deep);font-size:1.1rem;background:linear-gradient(transparent 60%,rgba(220,194,138,.55) 60%)}
+
+    .map{position:relative;margin:16px 0 12px;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:var(--sage-l)}
+    .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .map-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .map-actions .btn{width:100%}
+    .cal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+    .cal-actions .btn{width:100%;font-size:.82rem;padding:12px 8px}
+
+    /* ---------- FORM ---------- */
+    form{display:grid;gap:16px}
+    .field label,.field legend{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px;color:var(--deep)}
+    .field .opt{font-weight:400;color:var(--muted);font-size:.82rem}
+    fieldset{border:0;padding:0;margin:0}
+    input[type=text],input[type=tel],input[type=number],textarea{
+      width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;
+      border:1.5px solid #d9d2c1;border-radius:14px;padding:13px 14px;transition:border .15s, box-shadow .15s
+    }
+    textarea{min-height:104px;resize:vertical}
+    input:focus,textarea:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 4px rgba(138,154,116,.22)}
+    .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .choice label{
+      position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
+      margin:0;padding:14px 8px;border-radius:16px;border:1.5px solid #d9d2c1;background:#fff;cursor:pointer;font-weight:600;
+      transition:all .15s
+    }
+    .choice label span{font-size:1.4rem}
+    .choice input{position:absolute;opacity:0;pointer-events:none}
+    .choice input:checked + label{border-color:var(--olive);background:var(--sage-l);box-shadow:0 0 0 3px rgba(79,93,58,.15)}
+    .choice input:focus-visible + label{outline:3px solid var(--gold-l)}
+    #counts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    #counts[hidden]{display:none}
+    .stepper{display:flex;align-items:center;border:1.5px solid #d9d2c1;border-radius:14px;background:#fff;overflow:hidden}
+    .stepper button{flex:none;width:44px;height:48px;border:0;background:#f4efe3;color:var(--olive);font-size:1.3rem;cursor:pointer}
+    .stepper input{border:0 !important;box-shadow:none !important;text-align:center;border-radius:0;padding:0;height:48px;-moz-appearance:textfield}
+    .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    .err{display:block;color:#a3341e;font-size:.82rem;margin-top:6px;min-height:0}
+    .err:empty{display:none}
+    .invalid input,.invalid .stepper,.invalid .choice label{border-color:#d07a5e}
+    .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    #form-error{background:#fff1ec;color:#8a2f1f;border:1px solid #efb7a4;border-radius:14px;padding:12px 14px;font-size:.9rem}
+    #form-error[hidden]{display:none}
+    #submit-btn{width:100%;font-size:1.02rem;padding:16px}
+
+    #thanks{text-align:center}
+    #thanks[hidden],form[hidden]{display:none}
+    #thanks .big{font-size:2.6rem;margin:0}
+    #thanks h3{font-family:"Cormorant Garamond",serif;font-size:2rem;margin:6px 0;color:var(--deep)}
+    #thanks p{color:var(--muted);margin:0 0 14px}
+    #thanks .new-house-banner{margin:16px 0}
+
+    footer{text-align:center;padding:40px 0 56px;color:var(--muted);font-size:.9rem}
+    footer .serif{font-size:1.4rem;color:var(--olive);display:block;margin-bottom:4px}
+
+    /* ---------- motion ---------- */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease, transform .8s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+    @media (min-width:700px){.card{padding:34px 32px}.hero{padding:80px 0 56px}}
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="arch reveal">
+        <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        <p class="eyebrow">Dengan penuh kesyukuran</p>
+        <h1><em>Jemputan ke</em>Majlis Kesyukuran</h1>
+        <div class="ornament" aria-hidden="true">✦</div>
+        <p class="invite">Dengan rendah hati, kami menjemput Tuan/Puan sekeluarga untuk bersama-sama meraikan dan mendoakan keberkatan buat kami sekeluarga.</p>
+        <p id="host-line" hidden></p>
+        <div class="date-chip">
+          <strong>Sabtu · 5 Disember 2026</strong>
+          <span>11:00 pagi – 5:00 petang</span>
+        </div>
+        <div id="countdown" aria-live="off">
+          <div class="unit"><b data-unit="days">--</b><small>Hari</small></div>
+          <div class="unit"><b data-unit="hours">--</b><small>Jam</small></div>
+          <div class="unit"><b data-unit="minutes">--</b><small>Minit</small></div>
+          <div class="unit"><b data-unit="seconds">--</b><small>Saat</small></div>
+        </div>
+      </div>
+
+      <div class="new-house-banner reveal" role="note">
+        <div class="ico" aria-hidden="true">🏡</div>
+        <div><strong>Kami sudah berpindah!</strong>Majlis ini di <b>rumah baharu</b> kami, <b>BUKAN rumah lama</b>. Walaupun masih dalam Denai Alam, sila ikut alamat &amp; pin di bawah: <b>No. 19, Jalan Elektron U16/96A</b>.</div>
+      </div>
+
+      <div class="hero-cta reveal">
+        <a class="btn btn-gold" href="#rsvp">Sahkan Kehadiran</a>
+        <a class="btn btn-ghost" href="#lokasi">Lihat Lokasi</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== BUTIRAN & LOKASI ===== -->
+    <section id="lokasi">
+      <div class="wrap">
+        <div class="card reveal">
+          <div class="sec-head"><p>Butiran Majlis</p><h2>Tarikh &amp; Lokasi</h2></div>
+
+          <div class="details">
+            <div class="detail"><div class="i" aria-hidden="true">🗓️</div><div><small>Tarikh</small>Sabtu, 5 Disember 2026</div></div>
+            <div class="detail"><div class="i" aria-hidden="true">🕚</div><div><small>Masa</small>11:00 pagi – 5:00 petang</div></div>
+            <div class="detail"><div class="i" aria-hidden="true">📍</div><div class="addr"><small>Alamat (rumah baharu)</small><b>No. 19</b>, Jalan Elektron U16/96A,<br />Denai Alam, 40160 Shah Alam, Selangor</div></div>
+          </div>
+
+          <div class="new-house-banner" role="note">
+            <div class="ico" aria-hidden="true">⚠️</div>
+            <div><strong>Jangan ke rumah lama ya!</strong>Kami kini di <b>rumah baharu</b> — taman sama, rumah berbeza. Sila pastikan anda menuju ke <b>No. 19, Jalan Elektron U16/96A</b>.</div>
+          </div>
+
+          <div class="map">
+            <iframe id="map-frame" title="Peta lokasi Majlis Kesyukuran" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=19%2C%20Jalan%20Elektron%20U16%2F96A%2C%20Denai%20Alam%2C%2040160%20Shah%20Alam%2C%20Selangor&output=embed"></iframe>
+          </div>
+          <p class="new-house-banner pin-note" role="note">🏡&nbsp;Pin ini menunjukkan <b>rumah baharu</b> kami (No. 19).</p>
+
+          <div class="map-actions">
+            <a id="gmaps-btn" class="btn btn-olive" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/search/?api=1&amp;query=19%2C%20Jalan%20Elektron%20U16%2F96A%2C%20Denai%20Alam%2C%2040160%20Shah%20Alam%2C%20Selangor">🗺️ Google Maps</a>
+            <a id="waze-btn" class="btn btn-olive" target="_blank" rel="noopener"
+               href="https://waze.com/ul?q=19%2C%20Jalan%20Elektron%20U16%2F96A%2C%20Denai%20Alam%2C%2040160%20Shah%20Alam&amp;navigate=yes">🚗 Waze</a>
+          </div>
+          <div class="cal-actions">
+            <a id="add-calendar" class="btn btn-line" target="_blank" rel="noopener"
+               href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Majlis%20Kesyukuran&amp;dates=20261205T110000%2F20261205T170000&amp;ctz=Asia%2FKuala_Lumpur&amp;location=19%2C%20Jalan%20Elektron%20U16%2F96A%2C%20Denai%20Alam%2C%2040160%20Shah%20Alam%2C%20Selangor&amp;details=Majlis%20Kesyukuran%20di%20rumah%20baharu%20(No.%2019)%2C%20bukan%20rumah%20lama.">📅 Google Calendar</a>
+            <a id="add-ics" class="btn btn-line" download="majlis-kesyukuran.ics" href="majlis-kesyukuran.ics">🍎 Kalendar Lain</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RSVP ===== -->
+    <section id="rsvp">
+      <div class="wrap">
+        <div class="card reveal">
+          <div class="sec-head"><p>Sila Sahkan</p><h2>Kehadiran Anda</h2></div>
+
+          <form id="rsvp-form" novalidate>
+            <div class="field" data-field="nama">
+              <label for="nama">Nama penuh</label>
+              <input id="nama" name="nama" type="text" autocomplete="name" maxlength="80" placeholder="cth: Aminah binti Ahmad" />
+              <span class="err" data-err="nama"></span>
+            </div>
+
+            <div class="field" data-field="telefon">
+              <label for="telefon">No. telefon</label>
+              <input id="telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="cth: 012-345 6789" />
+              <span class="err" data-err="telefon"></span>
+            </div>
+
+            <fieldset class="field" data-field="status">
+              <legend>Adakah anda dapat hadir?</legend>
+              <div class="choice">
+                <input type="radio" id="st-hadir" name="status" value="hadir" />
+                <label for="st-hadir"><span aria-hidden="true">🤲</span>Insya-Allah, hadir</label>
+                <input type="radio" id="st-tidak" name="status" value="tidak" />
+                <label for="st-tidak"><span aria-hidden="true">🙏</span>Maaf, tidak dapat</label>
+              </div>
+              <span class="err" data-err="status"></span>
+            </fieldset>
+
+            <div id="counts" hidden>
+              <div class="field" data-field="dewasa">
+                <label for="dewasa">Dewasa</label>
+                <div class="stepper"><button type="button" data-step="-1" data-for="dewasa" aria-label="Kurang dewasa">−</button><input id="dewasa" name="dewasa" type="number" inputmode="numeric" min="0" max="50" value="1" /><button type="button" data-step="1" data-for="dewasa" aria-label="Tambah dewasa">+</button></div>
+                <span class="err" data-err="dewasa"></span>
+              </div>
+              <div class="field" data-field="kanak">
+                <label for="kanak">Kanak-kanak</label>
+                <div class="stepper"><button type="button" data-step="-1" data-for="kanak" aria-label="Kurang kanak-kanak">−</button><input id="kanak" name="kanak" type="number" inputmode="numeric" min="0" max="50" value="0" /><button type="button" data-step="1" data-for="kanak" aria-label="Tambah kanak-kanak">+</button></div>
+              </div>
+            </div>
+
+            <div class="field" data-field="ucapan">
+              <label for="ucapan">Ucapan &amp; doa <span class="opt">(pilihan)</span></label>
+              <textarea id="ucapan" name="ucapan" maxlength="500" placeholder="Titipkan ucapan atau doa buat tuan rumah…"></textarea>
+            </div>
+
+            <div class="hp" aria-hidden="true"><label for="website">Laman web</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+
+            <div id="form-error" role="alert" hidden></div>
+            <button id="submit-btn" class="btn btn-gold" type="submit">Hantar RSVP</button>
+          </form>
+
+          <div id="thanks" hidden aria-live="polite">
+            <p class="big" aria-hidden="true">🌿</p>
+            <h3>Terima kasih!</h3>
+            <p id="thanks-msg">RSVP anda telah kami terima.</p>
+            <div class="new-house-banner" role="note">
+              <div class="ico" aria-hidden="true">🏡</div>
+              <div><strong>Peringatan: rumah baharu</strong>Jumpa di <b>rumah baharu</b> kami — <b>No. 19, Jalan Elektron U16/96A</b>, Denai Alam. Bukan rumah lama ya.</div>
+            </div>
+            <div class="map-actions">
+              <a class="btn btn-olive" target="_blank" rel="noopener" href="https://waze.com/ul?q=19%2C%20Jalan%20Elektron%20U16%2F96A%2C%20Denai%20Alam%2C%2040160%20Shah%20Alam&amp;navigate=yes">🚗 Waze</a>
+              <a class="btn btn-line" href="#" id="again-btn">Isi untuk orang lain</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="serif">Kehadiran &amp; doa anda amat kami hargai</span>
+      Semoga Allah memberkati kita semua.
+    </div>
+  </footer>
+
+  <script src="rsvp.js"></script>
+</body>
+</html>

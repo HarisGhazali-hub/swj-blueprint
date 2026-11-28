@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Majlis Kesyukuran//RSVP//MS
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:majlis-kesyukuran-20261205@rsvp
+DTSTAMP:20261128T000000Z
+DTSTART:20261205T030000Z
+DTEND:20261205T090000Z
+SUMMARY:Majlis Kesyukuran
+LOCATION:19\, Jalan Elektron U16/96A\, Denai Alam\, 40160 Shah Alam\, Selangor
+DESCRIPTION:Majlis Kesyukuran di rumah baharu (No. 19)\, bukan rumah lama.
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Majlis Kesyukuran hari ini (rumah baharu\, No. 19)
+END:VALARM
+END:VEVENT
+END:VCALENDAR
